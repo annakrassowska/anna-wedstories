@@ -7,7 +7,10 @@ export const SITE_URL = "https://anna-wedstories.com"; // confirmed by Anna 2026
 
 /** WhatsApp number in international format, digits only (e.g. "34600111222").
  *  Leave empty to hide the WhatsApp button. */
-export const WHATSAPP_NUMBER = ""; // [WHATSAPPNUMBERWITHCOUNTRYCODE]
+export const WHATSAPP_NUMBER = "34614844895";
+
+/** How the number is shown on the page. */
+export const WHATSAPP_DISPLAY = "+34 614 844 895";
 
 /** Full Instagram URL. Leave empty to hide the link. */
 export const INSTAGRAM_URL = "https://www.instagram.com/anna_wedstories";

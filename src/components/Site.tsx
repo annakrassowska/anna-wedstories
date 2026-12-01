@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { dict, LANGS, langPath, malagaPath, MALAGA_PATH, packagePath, type Lang, type Dict } from "@/content/i18n";
 import { malaga } from "@/content/malaga";
-import { EMAIL, INSTAGRAM_URL, TALLY_URL, whatsappLink } from "@/content/site";
+import { EMAIL, INSTAGRAM_URL, TALLY_URL, WHATSAPP_DISPLAY, whatsappLink } from "@/content/site";
 import { REELS } from "@/content/reels";
 import { Instagram, Play } from "lucide-react";
 // Anna's own photographs, bundled with the site so they work on any host
@@ -26,6 +26,16 @@ function Reveal({ children, className = "" }: { children: ReactNode; className?:
     return () => io.disconnect();
   }, []);
   return <div ref={ref} className={`reveal ${className}`}>{children}</div>;
+}
+
+/** The WhatsApp glyph, used by the contact button, the footer and the
+ *  floating chat button in the bottom-right corner. */
+function WhatsAppIcon({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden="true">
+      <path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.7.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z" />
+    </svg>
+  );
 }
 
 export type SitePage = "home" | "packages" | "malaga";
@@ -59,7 +69,7 @@ export function Site({ lang, page = "home" }: { lang: Lang; page?: SitePage }) {
       {wa && (
         <a href={wa} target="_blank" rel="noopener noreferrer" aria-label={t.whatsapp.label}
           className="fixed bottom-5 right-5 z-40 grid h-14 w-14 place-items-center rounded-full bg-primary text-primary-foreground shadow-lg transition-transform hover:scale-105">
-          <svg viewBox="0 0 24 24" className="h-6 w-6" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.7.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>
+          <WhatsAppIcon className="h-6 w-6" />
         </a>
       )}
     </>
@@ -480,12 +490,18 @@ function Contact({ t, wa }: { t: Dict; wa: string | null }) {
         <p className="mt-6 leading-relaxed text-muted-foreground">{c.sub}</p>
         <div className="mt-10 flex flex-wrap justify-center gap-3">
           <a href={TALLY_URL} target="_blank" rel="noopener noreferrer" className="btn btn-solid">{c.submit}</a>
-          {wa && <a href={wa} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">{t.whatsapp.label}</a>}
+          {wa && <a href={wa} target="_blank" rel="noopener noreferrer" className="btn btn-ghost inline-flex items-center gap-2"><WhatsAppIcon className="h-4 w-4" />{t.whatsapp.label}</a>}
         </div>
         <p className="mt-8 text-sm text-muted-foreground">
           {c.emailLabel}{" "}
           <a href={`mailto:${EMAIL}`} className="underline underline-offset-4 hover:text-foreground">{EMAIL}</a>
         </p>
+        {wa && (
+          <p className="mt-2 text-sm text-muted-foreground">
+            {c.whatsappLabel}{" "}
+            <a href={wa} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-foreground">{WHATSAPP_DISPLAY}</a>
+          </p>
+        )}
         <p className="mt-10 text-xs text-muted-foreground">
           <Link to="/privacy" className="underline">{t.footer.privacy}</Link>
         </p>
