@@ -141,7 +141,7 @@ const en = {
     eyebrow: "Contact",
     title: "Let's tell your wedding story.",
     sub: "Planning a wedding in Spain? Tell me a little about your day, and let's see how we can capture it.",
-    emailLabel: "Or write to me directly:",
+    emailLabel: "Write to me directly:",
     whatsappLabel: "Or message me on WhatsApp:",
     name: "Full name", email: "Email address", whatsapp: "WhatsApp number (optional)", date: "Wedding date",
     location: "Wedding location or venue", services: "Services of interest", language: "Preferred language",
