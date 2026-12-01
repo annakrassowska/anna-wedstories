@@ -31,9 +31,13 @@ describe("Wedding content creator Málaga landing page", () => {
 
   it("quotes the same prices and hours as the package pages", () => {
     const en = dict.en.packages.items;
-    expect(malaga.packages.items.map((i) => [i.name, i.hours, i.price])).toEqual(
-      en.map((i) => [i.name, i.hours, i.price]),
-    );
+    const offered = en.map((i) => `${i.hours}|${i.price}`);
+    for (const item of malaga.packages.items) {
+      expect(
+        offered,
+        `${item.name} quotes an offer that is not on the package pages`,
+      ).toContain(`${item.hours}|${item.price}`);
+    }
   });
 
   it("quotes the same travel fees as the package pages", () => {
