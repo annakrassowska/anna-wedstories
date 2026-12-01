@@ -64,9 +64,15 @@ export const malagaEs = {
   },
   packages: {
     eyebrow: "Paquetes",
-    title: "Dos formas de conservar vuestro día",
-    sub: "Ambos incluyen fotos y vídeos naturales y espontáneos, una galería online entregada en 24 horas y un vídeo resumen de 1 minuto.",
+    title: "Tres formas de conservar vuestro día",
+    sub: "Los tres incluyen fotos y vídeos naturales y espontáneos y una galería online: Mini en 12 horas, los demás en 24. BASIC y THE COMPLETE STORY añaden un vídeo resumen de 1 minuto.",
     items: [
+      {
+        name: "Mini",
+        hours: "2 horas",
+        price: "195 €",
+        note: "La ceremonia y los primeros momentos después, con Reels de Instagram y la galería en 12 horas.",
+      },
       {
         name: "BASIC",
         hours: "4 horas",

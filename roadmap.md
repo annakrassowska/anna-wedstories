@@ -18,4 +18,5 @@
 - [x] Add the /wedding-content-creator-malaga landing page (English), with its own metadata, structured data, footer link and sitemap entry.
 - [x] Point SITE_URL at the confirmed domain anna-wedstories.com so canonical and hreflang match the sitemap.
 - [ ] Publish the site so anna-wedstories.lovable.app shows the current version.
+- [x] Show the Mini package (2 h, 195 €) on the Málaga landing pages in English and Spanish, and make the Spanish landing page render Spanish copy with its own canonical.
 

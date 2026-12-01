@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { dict, LANGS, langPath, malagaPath, MALAGA_PATH, packagePath, type Lang, type Dict } from "@/content/i18n";
 import { malaga } from "@/content/malaga";
+import { malagaEs } from "@/content/malaga-es";
 import { EMAIL, INSTAGRAM_URL, TALLY_URL, WHATSAPP_DISPLAY, whatsappLink } from "@/content/site";
 import { REELS } from "@/content/reels";
 import { Instagram, Play } from "lucide-react";
@@ -273,7 +274,7 @@ function Packages({ t, lang }: { t: Dict; lang: Lang }) {
 // column (Anna's rule for text-heavy sections), and it reuses the Reels and
 // Contact sections from the home page.
 function Malaga({ t, lang, wa }: { t: Dict; lang: Lang; wa: string | null }) {
-  const m = malaga;
+  const m: typeof malaga = lang === "es" ? malagaEs : malaga;
   return (
     <>
       <section id="top" className="bg-primary text-primary-foreground">

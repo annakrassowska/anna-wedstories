@@ -63,9 +63,15 @@ export const malaga = {
   },
   packages: {
     eyebrow: "Packages",
-    title: "Two ways to have your day captured",
-    sub: "Both include natural, candid photos and videos, an online gallery delivered within 24 hours and a 1-minute highlight video.",
+    title: "Three ways to have your day captured",
+    sub: "All three include natural, candid photos and videos and an online gallery — Mini within 12 hours, the others within 24. BASIC and THE COMPLETE STORY add a 1-minute highlight video.",
     items: [
+      {
+        name: "Mini",
+        hours: "2 hours",
+        price: "€195",
+        note: "The ceremony and the first moments afterwards, with Instagram Reels and your gallery in 12 hours.",
+      },
       {
         name: "BASIC",
         hours: "4 Hours",

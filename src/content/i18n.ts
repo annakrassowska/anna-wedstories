@@ -9,6 +9,11 @@ export const packagePath = (l: Lang) => l === "en" ? "/packages" : l === "es" ? 
 export const MALAGA_PATH = "/wedding-content-creator-malaga";
 export const malagaPath = (l: Lang) => l === "en" ? MALAGA_PATH : langPath(l);
 
+/** Spanish landing page for the search phrase "creadora de contenido bodas Málaga".
+ *  It lives at its own address, so English and Polish visitors fall back to the
+ *  English page instead of a half-translated copy. */
+export const MALAGA_ES_PATH = "/creadora-de-contenido-bodas-malaga";
+
 const en = {
   meta: {
     title: "Wedding Content Creator in Málaga — Anna WedStories",
